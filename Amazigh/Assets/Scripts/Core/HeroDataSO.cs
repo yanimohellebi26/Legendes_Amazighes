@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace AmazighGame.Core
+namespace LegendesAmazighes.Core
 {
     /// <summary>
     /// ScriptableObject définissant les données d'un héros/ancêtre jouable
     /// (Jugurtha, Dihya, etc.)
     /// </summary>
-    [CreateAssetMenu(fileName = "NewHero", menuName = "Amazigh Game/Hero Data")]
+    [CreateAssetMenu(fileName = "NewHero", menuName = "Légendes Amazighes/Hero Data")]
     public class HeroDataSO : ScriptableObject
     {
         [Header("Identité")]

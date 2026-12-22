@@ -39,10 +39,18 @@ namespace LegendesAmazighes.Managers
         /// </summary>
         public void LoadScene(string sceneName)
         {
-            if (!isLoading)
+            if (isLoading)
             {
-                StartCoroutine(LoadSceneAsync(sceneName));
+                return;
             }
+
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogError($"[SceneLoader] Scène '{sceneName}' absente de la liste de build!");
+                return;
+            }
+
+            StartCoroutine(LoadSceneAsync(sceneName));
         }
         
         /// <summary>
@@ -61,15 +69,14 @@ namespace LegendesAmazighes.Managers
             isLoading = true;
             
             // Optionnel: Ajouter un effet de fade ici
-            yield return new WaitForSeconds(fadeDuration);
+            // Temps réel : fonctionne aussi quand le jeu est en pause (timeScale = 0)
+            yield return new WaitForSecondsRealtime(fadeDuration);
             
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
             
             // Attendre que la scène soit chargée
             while (!asyncLoad.isDone)
             {
-                // Vous pouvez afficher une barre de progression ici
-                float progress = Mathf.Clamp01(asyncLoad.progress / 0.9f);
                 yield return null;
             }
             
