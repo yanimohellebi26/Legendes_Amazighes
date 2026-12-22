@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main, portfolio-upgrade]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Check the Unity project files
+        run: python3 ci/check_unity_project.py
+      - name: Compile the game scripts against the Unity API
+        run: dotnet build ci/Compile/Compile.csproj
+      - name: Run the tests
+        run: dotnet test ci/Tests/Tests.csproj
