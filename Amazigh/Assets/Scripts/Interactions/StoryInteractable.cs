@@ -17,10 +17,7 @@ namespace LegendesAmazighes.Interactions
         [Tooltip("Couleur de surbrillance quand le joueur est proche")]
         public Color highlightColor = Color.yellow;
         
-        [Tooltip("Matériau original de l'objet")]
-        private Material originalMaterial;
-        
-        [Tooltip("Renderer de l'objet")]
+        private Color originalColor;
         private Renderer objectRenderer;
         
         private bool isPlayerNearby = false;
@@ -31,7 +28,7 @@ namespace LegendesAmazighes.Interactions
             objectRenderer = GetComponent<Renderer>();
             if (objectRenderer != null)
             {
-                originalMaterial = objectRenderer.material;
+                originalColor = objectRenderer.material.color;
             }
             
             // Vérifier que les données sont assignées
@@ -43,7 +40,7 @@ namespace LegendesAmazighes.Interactions
         
         private void Update()
         {
-            // Si le joueur est proche et appuie sur E ou Espace
+            // Si le joueur est proche et appuie sur E
             if (isPlayerNearby && Input.GetKeyDown(KeyCode.E))
             {
                 Interact();
@@ -61,19 +58,27 @@ namespace LegendesAmazighes.Interactions
                 return;
             }
             
-            if (!storyData.isUnlocked)
+            if (GameManager.Instance == null)
             {
-                Debug.Log($"Histoire '{storyData.storyName}' encore verrouillée.");
-                // Ici vous pouvez afficher un message UI
+                Debug.LogError("Aucun GameManager dans la scène!");
                 return;
             }
-            
-            Debug.Log($"Lancement de l'histoire: {storyData.storyName}");
-            
-            // Utiliser le GameManager pour sélectionner et charger l'histoire
-            if (GameManager.Instance != null)
+
+            // Le GameManager vérifie l'histoire puis charge sa scène
+            switch (GameManager.Instance.SelectStory(storyData))
             {
-                GameManager.Instance.SelectStory(storyData);
+                case StoryLaunchResult.Ready:
+                    Debug.Log($"Lancement de l'histoire: {storyData.storyName}");
+                    break;
+
+                case StoryLaunchResult.Locked:
+                    // Ici vous pouvez afficher un message UI
+                    Debug.Log($"Histoire '{storyData.storyName}' encore verrouillée.");
+                    break;
+
+                case StoryLaunchResult.MissingScene:
+                    Debug.LogWarning($"Histoire '{storyData.storyName}' sans scène jouable.");
+                    break;
             }
         }
         
@@ -111,14 +116,7 @@ namespace LegendesAmazighes.Interactions
             if (objectRenderer == null)
                 return;
             
-            if (highlight)
-            {
-                objectRenderer.material.color = highlightColor;
-            }
-            else
-            {
-                objectRenderer.material = originalMaterial;
-            }
+            objectRenderer.material.color = highlight ? highlightColor : originalColor;
         }
     }
 }

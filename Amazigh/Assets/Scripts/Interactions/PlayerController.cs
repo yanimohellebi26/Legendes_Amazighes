@@ -1,7 +1,7 @@
 using UnityEngine;
-using AmazighGame.Core;
+using LegendesAmazighes.Core;
 
-namespace AmazighGame.Gameplay
+namespace LegendesAmazighes.Interactions
 {
     /// <summary>
     /// Contrôleur générique du joueur avec mouvement isométrique
@@ -58,13 +58,16 @@ namespace AmazighGame.Gameplay
             {
                 InitializeHero(heroData);
             }
-        }
-        
-        private void Update()
-        {
-            if (heroData == null)
+            else
             {
                 Debug.LogWarning("[PlayerController] Aucun HeroData assigné!");
+            }
+        }
+
+        private void Update()
+        {
+            if (heroData == null || Camera.main == null)
+            {
                 return;
             }
             

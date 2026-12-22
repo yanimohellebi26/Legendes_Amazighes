@@ -1,6 +1,7 @@
 using UnityEngine;
+using LegendesAmazighes.Core;
 
-namespace AmazighGame.Core
+namespace LegendesAmazighes.Cameras
 {
     /// <summary>
     /// Caméra isométrique simple qui suit une cible avec un offset fixe
@@ -16,9 +17,9 @@ namespace AmazighGame.Core
         [Tooltip("Décalage de la caméra par rapport à la cible")]
         [SerializeField] private Vector3 offset = new Vector3(0, 10, -10);
         
-        [Tooltip("Vitesse de suivi (0 = instantané, 1 = très lent)")]
-        [Range(0f, 1f)]
-        [SerializeField] private float smoothSpeed = 0.125f;
+        [Tooltip("Lissage du suivi (0 = instantané, proche de 1 = très lent)")]
+        [Range(0f, 0.99f)]
+        [SerializeField] private float smoothing = 0.875f;
         
         private void LateUpdate()
         {
@@ -38,8 +39,9 @@ namespace AmazighGame.Core
             // Position désirée = position de la cible + offset
             Vector3 desiredPosition = target.position + offset;
             
-            // Interpolation pour un mouvement fluide
-            Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
+            // Interpolation pour un mouvement fluide, identique à 30 ou 144 images/s
+            float step = CameraSmoothing.Step(smoothing, Time.deltaTime);
+            Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, step);
             transform.position = smoothedPosition;
             
             // La rotation reste fixe (définie dans l'Inspector)
