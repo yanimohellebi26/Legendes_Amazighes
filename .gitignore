@@ -2,44 +2,32 @@
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
+[Bb]in/
 [Bb]uild/
 [Bb]uilds/
 [Ll]ogs/
 [Mm]emoryCaptures/
 [Uu]serSettings/
+*.unitypackage
+*.apk
+*.aab
 
-# Build artifacts
-*.buildinfo
+# *.meta files are NOT ignored: they hold the GUIDs that scenes, prefabs and
+# settings use to reference each other.
 
-# Visual Studio cache directory
-.vs/
-
-# Visual Studio Code cache directory
-.vscode/
-
-# Rider
-.idea/
-*.sln.iml
-
-# VS Code extension settings
-.code-workspace
-
-# Generated meta files
-*.meta
-
-# User-specific files
+# IDE files (Unity regenerates *.csproj and *.sln; the ones in ci/ are ours)
 *.csproj
+!ci/**/*.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
-
-# Rider cache
-.idea/
-
-# JetBrains Rider IDE
+*.buildinfo
+.vs/
+.vscode/
 .idea/
 *.sln.iml
 
@@ -52,32 +40,19 @@
 ehthumbs.db
 Thumbs.db
 
-# Log files
+# Logs, caches, temporary files
 *.log
 *.log.*
-
-# Node modules (if using any npm packages)
 node_modules/
-
-# Python cache
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Local environment files
-.env
-.env.local
-.env.*.local
-
-# IDE specific
 *.swp
 *.swo
 *~
-
-# Temporary files
 *.tmp
 *.bak
 *.temp
 
-# Editor backups
-*~.unity
+# Local environment files
+.env
+.env.*
